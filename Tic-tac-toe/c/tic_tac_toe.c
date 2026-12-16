@@ -1,9 +1,9 @@
 #include <stdio.h>
-char values[3][3] = {0};
+char values[3][3] = {{' ', ' ', ' '}, {' ', ' ', ' '}, {' ', ' ', ' '}};
 void show_board() {
-    printf(" %c | %c | %c\n ---|---|---\n %c | %c | %c\n ---|---|---\n %c | %c | %c\n",
-           values[0][0], values[0][1], values[0][2], values[1][0], values[1][1], values[1][2],
-           values[2][0], values[2][1], values[2][2]);
+    printf(" %c | %c | %c\n --|---|--\n %c | %c | %c\n --|---|--\n %c | %c | %c\n", values[0][0],
+           values[0][1], values[0][2], values[1][0], values[1][1], values[1][2], values[2][0],
+           values[2][1], values[2][2]);
 }
 int win_evaluation(int row, int column, int turn) {
     // check only row, column and diagonals which contains the entered position
@@ -27,7 +27,7 @@ int win_evaluation(int row, int column, int turn) {
     // checking both diagonals
     else if ((values[0][0] == symbol && values[1][1] == symbol && values[2][2] == symbol) ||
              (values[2][0] == symbol && values[1][1] == symbol && values[0][2] == symbol)) {
-        printf("Game over! The winner is %c\n!", symbol);
+        printf("Game over! The winner is %c!\n", symbol);
         return 0;
     }
     return 1;
@@ -48,7 +48,7 @@ int input_handling(int turn) {
             show_board();
             continue;
         }
-        if (values[pos_x][pos_y] != 0) {
+        if (values[pos_x][pos_y] != ' ') {
             printf("Already written into, try again!\n");
             show_board();
             continue;
