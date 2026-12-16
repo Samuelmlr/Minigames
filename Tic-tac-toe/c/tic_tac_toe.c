@@ -39,7 +39,7 @@ int input_handling(int turn) {
     int pos_y = -1;
     // loop runs until correct input is entered
     while (1) {
-        printf("Enter row and column number:\n");
+        printf("-----Enter row and column number-----\n");
         if (scanf(" %i", &pos_x) != 1 || scanf(" %i", &pos_y) != 1) {
             printf("Wrong input, try again!\n");
             int c = 0;
